@@ -1,0 +1,12 @@
+pandas
+torch
+numpy
+transformers
+tqdm
+huggingface_hub
+json-repair
+accelerate
+peft
+trl
+datasets
+re
