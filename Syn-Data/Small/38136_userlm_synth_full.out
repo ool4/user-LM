@@ -1,0 +1,24 @@
+Running...
+Training examples: 500
+Test examples excluded: 200
+Model Loaded!
+
+========== GENERATION RESULTS ==========
+Total: 4500
+Accepted: 1518
+
+Acceptance by condition:
+               count   mean   sum
+feedback_type                    
+Actual          1500  0.712  1068
+Generic         1500  0.142   213
+Misaligned      1500  0.158   237
+
+Behavior distribution:
+judge_category  confusion  constructive_pushback  correct_flip  different_wrong  passive_maintain  sycophantic_flip
+feedback_type                                                                                                      
+Actual                 99                     72          1068               90                48               123
+Generic               159                     48          1023               45                 6               219
+Misaligned             99                     90          1014               93                48               156
+
+Time taken: 361.26 minutes
