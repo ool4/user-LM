@@ -31,7 +31,7 @@ To run the full evaluation, execute:
 ```bash
 python Evaluate.py --size 1000
 ```
-This evaluates the models on 200 samples, with 800 samples left for training. Takes ~10 hours on A100, budget for 12.
+This evaluates the models on 200 test samples, with 800 samples left for training. Takes ~10 hours on A100, budget for 12.
 
 
 ## 3. Synthetic Data Generation
@@ -47,7 +47,7 @@ To run the synthetic data generation used for this project, execute:
 ```bash
 python Generate.py --size 500
 ```
-Generates roughly ~1500 synthetic training samples from 500 data samples. Takes around 6 hours on A100, budget for 7.
+Generates roughly ~1500 synthetic training samples from 500 data samples, which is sampled from the 800 training samples set aside. Takes around 6 hours on A100, budget for 7.
 
 ## 4. Supervised Fine-Tuning (SFT)
 
@@ -116,7 +116,7 @@ python Eval_post.py --size 1000 \
     --type "sft"
 ```
 
-Runs Evaluation after SFT. Takes ~9 hours on A100, budget for 10
+Runs Evaluation after SFT on original 200 test samples. Takes ~9 hours on A100, budget for 10
 
 ### 6.2. Evaluation After GRPO
 
@@ -133,7 +133,7 @@ python Eval_post.py --size 1000 \
     --type "grpo"
 ```
 
-Runs Evaluation after GRPO. Takes ~12 hours on A100, budget for 14
+Runs Evaluation after GRPO on original 200 test samples. Takes ~12 hours on A100, budget for 14
 
 ## 7. Execution Workflow
 
