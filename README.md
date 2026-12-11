@@ -1,4 +1,4 @@
-# user-LM
+# USER-LM
 Repository for code related to "Misconception Faithfulness in User LLMS"
 
 # Setup and Execution Instructions
