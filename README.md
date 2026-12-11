@@ -1,71 +1,107 @@
 # user-LM
 Repository for code related to "Misconception Faithfulness in User LLMS"
 
-Setup and Usage
-1. Environment Setup
+# Setup and Execution Instructions
 
-Create a Conda environment and install the required dependencies from requirements.txt.
+## 1. Environment Setup
 
-bash
-conda create -n <env_name> python=<version>
-conda activate <env_name>
+First, create a Conda environment and install the required dependencies listed in `requirements.txt`.
+
+```bash
+# Create a Conda environment
+conda create -n <environment_name> python=3.10
+
+# Activate the environment
+conda activate <environment_name>
+
+# Install dependencies
 pip install -r requirements.txt
+```
 
-2. Evaluation
 
-To run the evaluation, use Evaluate.py. It accepts the following argument:
+## 2. Synthetic Data Generation
 
---size: Number of samples to use for evaluation.
+To generate synthetic data, use `Generate.py`.
 
-To run the full evaluation (1,000 samples), execute:
+The script accepts the following argument:
 
-bash
+- `--size`: Determines the number of samples to generate.
+
+To run the synthetic data generation used for this project, execute:
+
+```bash
+python Generate.py --size 500
+```
+
+
+## 3. Evaluation
+
+To run the evaluation, use `Evaluate.py`.
+
+The script accepts the following argument:
+
+- `--size`: Determines the number of samples to use for evaluation.
+
+To run the full evaluation, execute:
+
+```bash
 python Evaluate.py --size 1000
+```
+This evaluates the models on 200 samples, with 800 samples left for training. Takes ~10 hours on A100, but budget for 12
 
-3. Supervised Fine-Tuning (SFT)
+## 4. Supervised Fine-Tuning (SFT)
 
-To perform Supervised Fine-Tuning (SFT), use Train_sft.py. It accepts the following argument:
+To perform Supervised Fine-Tuning (SFT), use `Train_sft.py`.
 
---models: List of models to train.
+The script accepts the following argument:
+
+- `--models`: Specifies the models to train.
 
 To run full SFT for all student models, execute:
 
-bash
+```bash
 python Train_sft.py --models \
     "Qwen/Qwen3-4B" \
     "meta-llama/Llama-3.1-8B-Instruct" \
     "cmu-lti/osim-4b" \
     "sunweiwei/OSim-8B" \
     "microsoft/UserLM-8b"
+```
 
-4. Group Relative Policy Optimization (GRPO)
+## 5. Group Relative Policy Optimization (GRPO)
 
-To perform Group Relative Policy Optimization (GRPO), use Train_grpo.py. It accepts the following argument:
+To perform Group Relative Policy Optimization (GRPO), use `Train_grpo.py`.
 
---models: List of models to train.
+The script accepts the following argument:
+
+- `--models`: Specifies the models to train.
 
 To run full GRPO for all student models, execute:
 
-bash
+```bash
 python Train_grpo.py --models \
     "Qwen/Qwen3-4B" \
     "meta-llama/Llama-3.1-8B-Instruct" \
     "cmu-lti/osim-4b" \
     "sunweiwei/OSim-8B" \
     "microsoft/UserLM-8b"
+```
 
-5. Post-Training Evaluation
+## 6. Post-Training Evaluation
 
-To evaluate models after post-training, use Eval_post.py. It accepts the following arguments:
+To evaluate models after post-training, use `Eval_post.py`.
 
---models: List of models to evaluate.
---size: Number of samples to use for evaluation.
---type: Post-training stage to evaluate. Supported stages are sft and grpo.
-Evaluation After SFT
+The script accepts the following arguments:
 
-To run the full evaluation (1,000 samples) after SFT, execute:
+- `--models`: Specifies the models to evaluate.
+- `--size`: Determines the number of samples to use for evaluation.
+- `--type`: Specifies the post-training stage to evaluate. Supported stages include `sft` and `grpo`.
 
-bash
+### 6.1. Evaluation After SFT
+
+To run the full evaluation after SFT using 1,000 samples, execute:
+
+```bash
 python Eval_post.py --size 1000 \
     --models \
     "Qwen/Qwen3-4B" \
@@ -74,12 +110,13 @@ python Eval_post.py --size 1000 \
     "microsoft/UserLM-8b" \
     "sunweiwei/OSim-8B" \
     --type "sft"
+```
 
-Evaluation After GRPO
+### 6.2. Evaluation After GRPO
 
-To run the full evaluation (1,000 samples) after GRPO, execute:
+To run the full evaluation after GRPO using 1,000 samples, execute:
 
-bash
+```bash
 python Eval_post.py --size 1000 \
     --models \
     "Qwen/Qwen3-4B" \
@@ -88,5 +125,15 @@ python Eval_post.py --size 1000 \
     "microsoft/UserLM-8b" \
     "sunweiwei/OSim-8B" \
     --type "grpo"
+```
 
+## 7. Execution Workflow
 
+The recommended execution order is:
+
+1. **Environment Setup:** Create and activate the Conda environment, then install dependencies.
+2. **Initial Evaluation:** Run `Evaluate.py` to evaluate the models before post-training.
+3. **SFT:** Run `Train_sft.py` to perform supervised fine-tuning.
+4. **GRPO:** Run `Train_grpo.py` to perform GRPO training.
+5. **Post-SFT Evaluation:** Run `Eval_post.py` with `--type "sft"` to evaluate models after SFT.
+6. **Post-GRPO Evaluation:** Run `Eval_post.py` with `--type "grpo"` to evaluate models after GRPO.
