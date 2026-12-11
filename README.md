@@ -47,7 +47,7 @@ To run the synthetic data generation used for this project, execute:
 ```bash
 python Generate.py --size 500
 ```
-Generates roughly ~1500 training samples. Takes around 6 hours on A100, budget for 7.
+Generates roughly ~1500 synthetic training samples from 500 data samples. Takes around 6 hours on A100, budget for 7.
 
 ## 4. Supervised Fine-Tuning (SFT)
 
@@ -68,7 +68,7 @@ python Train_sft.py --models \
     "microsoft/UserLM-8b"
 ```
 
-Takes ~2 hours on A100, budget for 3 
+SFT on ~1500 samples. Takes ~2 hours on A100, budget for 3 
 
 ## 5. Group Relative Policy Optimization (GRPO)
 
@@ -89,7 +89,7 @@ python Train_grpo.py --models \
     "microsoft/UserLM-8b"
 ```
 
-Takes ~10 hours on A100, budget for 12 
+Runs GRPO on ~1500 samples. Takes ~10 hours on A100, budget for 12 
 
 ## 6. Post-Training Evaluation
 
@@ -116,7 +116,7 @@ python Eval_post.py --size 1000 \
     --type "sft"
 ```
 
-Takes ~9 hours on A100, budget for 10
+Runs Evaluation after SFT. Takes ~9 hours on A100, budget for 10
 
 ### 6.2. Evaluation After GRPO
 
@@ -133,7 +133,7 @@ python Eval_post.py --size 1000 \
     --type "grpo"
 ```
 
-Takes ~12 hours on A100, budget for 14
+Runs Evaluation after GRPO. Takes ~12 hours on A100, budget for 14
 
 ## 7. Execution Workflow
 
