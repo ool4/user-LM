@@ -68,7 +68,7 @@ python Train_sft.py --models \
     "microsoft/UserLM-8b"
 ```
 
-SFT on ~1500 samples. Takes ~2 hours on A100, budget for 3 
+Runs SFT on ~1500 samples. Takes ~2 hours on A100, budget for 3 
 
 ## 5. Group Relative Policy Optimization (GRPO)
 
@@ -142,6 +142,6 @@ The recommended execution order is:
 1. **Environment Setup:** Create and activate the Conda environment, then install dependencies.
 2. **Initial Evaluation:** Run `Evaluate.py` to evaluate the models before post-training.
 3. **SFT:** Run `Train_sft.py` to perform supervised fine-tuning.
-4. **GRPO:** Run `Train_grpo.py` to perform GRPO training.
+4. **GRPO:** Run `Train_grpo.py` to perform GRPO training after SFT.
 5. **Post-SFT Evaluation:** Run `Eval_post.py` with `--type "sft"` to evaluate models after SFT.
 6. **Post-GRPO Evaluation:** Run `Eval_post.py` with `--type "grpo"` to evaluate models after GRPO.
