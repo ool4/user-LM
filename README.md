@@ -18,23 +18,7 @@ conda activate <environment_name>
 pip install -r requirements.txt
 ```
 
-
-## 2. Synthetic Data Generation
-
-To generate synthetic data, use `Generate.py`.
-
-The script accepts the following argument:
-
-- `--size`: Determines the number of samples to generate.
-
-To run the synthetic data generation used for this project, execute:
-
-```bash
-python Generate.py --size 500
-```
-
-
-## 3. Evaluation
+## 2. Evaluation
 
 To run the evaluation, use `Evaluate.py`.
 
@@ -47,7 +31,23 @@ To run the full evaluation, execute:
 ```bash
 python Evaluate.py --size 1000
 ```
-This evaluates the models on 200 samples, with 800 samples left for training. Takes ~10 hours on A100, but budget for 12
+This evaluates the models on 200 samples, with 800 samples left for training. Takes ~10 hours on A100, budget for 12.
+
+
+## 3. Synthetic Data Generation
+
+To generate synthetic data, use `Generate.py`.
+
+The script accepts the following argument:
+
+- `--size`: Determines the number of samples to generate.
+
+To run the synthetic data generation used for this project, execute:
+
+```bash
+python Generate.py --size 500
+```
+Generates roughly ~1500 training samples. Takes around 6 hours on A100, budget for 7.
 
 ## 4. Supervised Fine-Tuning (SFT)
 
@@ -68,6 +68,8 @@ python Train_sft.py --models \
     "microsoft/UserLM-8b"
 ```
 
+Takes ~2 hours on A100, budget for 3 
+
 ## 5. Group Relative Policy Optimization (GRPO)
 
 To perform Group Relative Policy Optimization (GRPO), use `Train_grpo.py`.
@@ -87,6 +89,8 @@ python Train_grpo.py --models \
     "microsoft/UserLM-8b"
 ```
 
+Takes ~10 hours on A100, budget for 12 
+
 ## 6. Post-Training Evaluation
 
 To evaluate models after post-training, use `Eval_post.py`.
@@ -99,7 +103,7 @@ The script accepts the following arguments:
 
 ### 6.1. Evaluation After SFT
 
-To run the full evaluation after SFT using 1,000 samples, execute:
+To run the full evaluation after SFT using 1,500 samples, execute:
 
 ```bash
 python Eval_post.py --size 1000 \
@@ -111,6 +115,8 @@ python Eval_post.py --size 1000 \
     "sunweiwei/OSim-8B" \
     --type "sft"
 ```
+
+Takes ~9 hours on A100, budget for 10
 
 ### 6.2. Evaluation After GRPO
 
@@ -126,6 +132,8 @@ python Eval_post.py --size 1000 \
     "sunweiwei/OSim-8B" \
     --type "grpo"
 ```
+
+Takes ~12 hours on A100, budget for 14
 
 ## 7. Execution Workflow
 
