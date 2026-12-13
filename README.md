@@ -93,7 +93,7 @@ Runs GRPO on ~1500 samples. Takes ~10 hours on A100, budget for 12
 
 ## 6. Post-Training Evaluation
 
-To evaluate models after post-training, use `Eval_post.py`.
+To evaluate models after post-training, use `Eval_post.py`. Change `data_dir` and `outdir` to your directories and make sure they end in `...\Data` and `...\Results` respectively
 
 The script accepts the following arguments:
 
